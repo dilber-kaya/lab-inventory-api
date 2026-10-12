@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LabInventory.API/LabInventory.API.csproj" />
+    <Project Path="src/LabInventory.Application/LabInventory.Application.csproj" />
+    <Project Path="src/LabInventory.Domain/LabInventory.Domain.csproj" />
+    <Project Path="src/LabInventory.Infrastructure/LabInventory.Infrastructure.csproj" />
+  </Folder>
+</Solution>
