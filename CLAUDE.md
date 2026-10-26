@@ -56,7 +56,7 @@ Features outside the MVP should not be implemented unless explicitly requested o
 
 ## Domain Modeling Principles
 
-- Use `Guid` for entity IDs.
+- Use `int` for entity IDs (auto-incremented by the database).
 - Use `DateOnly` for dates without time components.
 - Keep chemical catalog information separate from stock batch information.
 - Chemical safety information belongs to the Chemical entity unless there is a clear domain reason otherwise.
