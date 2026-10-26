@@ -17,6 +17,10 @@ A REST API for managing laboratory chemical inventory, built with ASP.NET Core a
 - SQLite (development)
 - Clean Architecture
 
+## AI-Assisted Development
+
+Developed with Claude Code as an AI coding assistant, with a hands-on approach to architecture, implementation, and technical decision-making.
+
 ## Getting Started
 
 ### Prerequisites
