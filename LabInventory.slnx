@@ -5,4 +5,7 @@
     <Project Path="src/LabInventory.Domain/LabInventory.Domain.csproj" />
     <Project Path="src/LabInventory.Infrastructure/LabInventory.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LabInventory.Tests/LabInventory.Tests.csproj" />
+  </Folder>
 </Solution>
