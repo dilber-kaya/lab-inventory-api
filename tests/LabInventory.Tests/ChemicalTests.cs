@@ -1,5 +1,6 @@
 using LabInventory.Domain.Entities;
 using LabInventory.Domain.Enums;
+using LabInventory.Domain.ValueObjects;
 
 namespace LabInventory.Tests;
 
@@ -62,5 +63,33 @@ public class ChemicalTests
 
         // Assert
         Assert.Equal(minimumStockLevel, chemical.MinimumStockLevel);
+    }
+
+    [Fact]
+    public void AddHazardClassification_WithValidClassification_AddsToCollection()
+    {
+        // Arrange
+        var chemical = new Chemical("Sulfuric Acid", UnitOfMeasurement.Liter);
+        var classification = new HazardClassification(HazardClass.Corrosive, "Category 1", "H314");
+
+        // Act
+        chemical.AddHazardClassification(classification);
+
+        // Assert
+        Assert.Single(chemical.HazardClassifications);
+        Assert.Equal(HazardClass.Corrosive, chemical.HazardClassifications[0].HazardClass);
+    }
+
+    [Fact]
+    public void AddHazardClassification_WithNull_ThrowsArgumentNullException()
+    {
+        // Arrange
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter);
+
+        // Act
+        var act = () => chemical.AddHazardClassification(null!);
+
+        // Assert
+        Assert.Throws<ArgumentNullException>(act);
     }
 }
