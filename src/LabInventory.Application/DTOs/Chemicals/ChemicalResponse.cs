@@ -10,5 +10,6 @@ public class ChemicalResponse
     public string? MolecularFormula { get; set; }
     public UnitOfMeasurement Unit { get; set; }
     public decimal? MinimumStockLevel { get; set; }
+    public bool IsActive { get; set; }
     public List<HazardClassificationDto> HazardClassifications { get; set; } = new();
 }

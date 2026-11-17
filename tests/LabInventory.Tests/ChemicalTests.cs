@@ -92,4 +92,116 @@ public class ChemicalTests
         // Assert
         Assert.Throws<ArgumentNullException>(act);
     }
+
+    [Fact]
+    public void NewChemical_IsActiveByDefault()
+    {
+        // Arrange & Act
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter);
+
+        // Assert
+        Assert.True(chemical.IsActive);
+    }
+
+    [Fact]
+    public void Deactivate_SetsIsActiveToFalse()
+    {
+        // Arrange
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter);
+
+        // Act
+        chemical.Deactivate();
+
+        // Assert
+        Assert.False(chemical.IsActive);
+    }
+
+    [Fact]
+    public void Deactivate_WhenAlreadyInactive_ThrowsInvalidOperationException()
+    {
+        // Arrange
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter);
+        chemical.Deactivate();
+
+        // Act
+        var act = () => chemical.Deactivate();
+
+        // Assert
+        Assert.Throws<InvalidOperationException>(act);
+    }
+
+    [Fact]
+    public void Reactivate_SetsIsActiveToTrue()
+    {
+        // Arrange
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter);
+        chemical.Deactivate();
+
+        // Act
+        chemical.Reactivate();
+
+        // Assert
+        Assert.True(chemical.IsActive);
+    }
+
+    [Fact]
+    public void Reactivate_WhenAlreadyActive_ThrowsInvalidOperationException()
+    {
+        // Arrange
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter);
+
+        // Act
+        var act = () => chemical.Reactivate();
+
+        // Assert
+        Assert.Throws<InvalidOperationException>(act);
+    }
+
+    [Fact]
+    public void Update_ValidData_UpdatesProperties()
+    {
+        // Arrange
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter, casNumber: "64-17-5");
+
+        // Act
+        chemical.Update(
+            name: "Methanol",
+            unit: UnitOfMeasurement.Gram,
+            casNumber: "67-56-1",
+            molecularFormula: "CH3OH",
+            minimumStockLevel: 10m);
+
+        // Assert
+        Assert.Equal("Methanol", chemical.Name);
+        Assert.Equal(UnitOfMeasurement.Gram, chemical.Unit);
+        Assert.Equal("67-56-1", chemical.CasNumber);
+        Assert.Equal("CH3OH", chemical.MolecularFormula);
+        Assert.Equal(10m, chemical.MinimumStockLevel);
+    }
+
+    [Fact]
+    public void Update_EmptyName_ThrowsArgumentException()
+    {
+        // Arrange
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter);
+
+        // Act
+        var act = () => chemical.Update("", UnitOfMeasurement.Gram, null, null, null);
+
+        // Assert
+        Assert.Throws<ArgumentException>(act);
+    }
+
+    [Fact]
+    public void Update_NegativeMinimumStockLevel_ThrowsArgumentException()
+    {
+        // Arrange
+        var chemical = new Chemical("Ethanol", UnitOfMeasurement.Liter);
+
+        // Act
+        var act = () => chemical.Update("Ethanol", UnitOfMeasurement.Liter, null, null, -1m);
+
+        // Assert
+        Assert.Throws<ArgumentException>(act);
+    }
 }

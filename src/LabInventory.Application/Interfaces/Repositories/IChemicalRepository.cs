@@ -7,5 +7,6 @@ public interface IChemicalRepository
     Task<Chemical?> GetByIdAsync(int id);
     Task<IEnumerable<Chemical>> GetAllAsync();
     Task<Chemical> AddAsync(Chemical chemical);
+    Task UpdateAsync(Chemical chemical);
     Task DeleteAsync(Chemical chemical);
 }
