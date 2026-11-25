@@ -8,6 +8,8 @@ public class HazardClassification
     public string? Severity { get; }
     public string? HStatement { get; }
 
+    private HazardClassification() { }
+
     public HazardClassification(HazardClass hazardClass, string? severity = null, string? hStatement = null)
     {
         HazardClass = hazardClass;

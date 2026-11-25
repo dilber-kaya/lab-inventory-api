@@ -9,12 +9,10 @@ namespace LabInventory.Application.Services;
 public class ChemicalService : IChemicalService
 {
     private readonly IChemicalRepository _chemicalRepository;
-    private readonly IStockBatchRepository _stockBatchRepository;
 
-    public ChemicalService(IChemicalRepository chemicalRepository, IStockBatchRepository stockBatchRepository)
+    public ChemicalService(IChemicalRepository chemicalRepository)
     {
         _chemicalRepository = chemicalRepository;
-        _stockBatchRepository = stockBatchRepository;
     }
 
     public async Task<ChemicalResponse> CreateAsync(CreateChemicalRequest request)
@@ -106,7 +104,7 @@ public class ChemicalService : IChemicalService
         if (chemical.IsActive)
             throw new InvalidOperationException("Cannot delete an active chemical. Deactivate it first.");
 
-        var hasStockBatches = await _stockBatchRepository.ExistsByChemicalIdAsync(id);
+        var hasStockBatches = await _chemicalRepository.HasStockBatchesAsync(id);
 
         if (hasStockBatches)
             throw new InvalidOperationException("Cannot delete chemical that has associated stock batches.");

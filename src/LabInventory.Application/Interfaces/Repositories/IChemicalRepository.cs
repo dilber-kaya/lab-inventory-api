@@ -9,4 +9,5 @@ public interface IChemicalRepository
     Task<Chemical> AddAsync(Chemical chemical);
     Task UpdateAsync(Chemical chemical);
     Task DeleteAsync(Chemical chemical);
+    Task<bool> HasStockBatchesAsync(int chemicalId);
 }

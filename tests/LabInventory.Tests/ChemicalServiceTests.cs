@@ -11,14 +11,12 @@ namespace LabInventory.Tests;
 public class ChemicalServiceTests
 {
     private readonly Mock<IChemicalRepository> _chemicalRepositoryMock;
-    private readonly Mock<IStockBatchRepository> _stockBatchRepositoryMock;
     private readonly ChemicalService _service;
 
     public ChemicalServiceTests()
     {
         _chemicalRepositoryMock = new Mock<IChemicalRepository>();
-        _stockBatchRepositoryMock = new Mock<IStockBatchRepository>();
-        _service = new ChemicalService(_chemicalRepositoryMock.Object, _stockBatchRepositoryMock.Object);
+        _service = new ChemicalService(_chemicalRepositoryMock.Object);
     }
 
     // --- CreateAsync ---
@@ -300,8 +298,8 @@ public class ChemicalServiceTests
             .Setup(r => r.GetByIdAsync(1))
             .ReturnsAsync(chemical);
 
-        _stockBatchRepositoryMock
-            .Setup(r => r.ExistsByChemicalIdAsync(1))
+        _chemicalRepositoryMock
+            .Setup(r => r.HasStockBatchesAsync(1))
             .ReturnsAsync(false);
 
         // Act
@@ -349,8 +347,8 @@ public class ChemicalServiceTests
             .Setup(r => r.GetByIdAsync(1))
             .ReturnsAsync(chemical);
 
-        _stockBatchRepositoryMock
-            .Setup(r => r.ExistsByChemicalIdAsync(1))
+        _chemicalRepositoryMock
+            .Setup(r => r.HasStockBatchesAsync(1))
             .ReturnsAsync(true);
 
         // Act & Assert
