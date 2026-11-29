@@ -36,6 +36,12 @@ public class ChemicalConfiguration : IEntityTypeConfiguration<Chemical>
             .IsRequired()
             .HasDefaultValue(true);
 
+        builder.Property(c => c.CreatedAt)
+            .IsRequired();
+
+        builder.Property(c => c.UpdatedAt)
+            .IsRequired();
+
         // Owned collection: HazardClassifications
         builder.OwnsMany<HazardClassification>("HazardClassifications", hc =>
         {

@@ -1,6 +1,8 @@
+using LabInventory.Domain.Common;
+
 namespace LabInventory.Domain.Entities;
 
-public class StockBatch
+public class StockBatch : IAuditable
 {
     public int Id { get; private set; }
     public int ChemicalId { get; private set; }
@@ -9,6 +11,8 @@ public class StockBatch
     public string LotNumber { get; private set; }
     public decimal Quantity { get; private set; }
     public DateOnly? ExpiryDate { get; private set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 
     private StockBatch() { LotNumber = string.Empty; }
 

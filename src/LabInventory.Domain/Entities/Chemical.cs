@@ -1,9 +1,10 @@
+using LabInventory.Domain.Common;
 using LabInventory.Domain.Enums;
 using LabInventory.Domain.ValueObjects;
 
 namespace LabInventory.Domain.Entities;
 
-public class Chemical
+public class Chemical : IAuditable
 {
     public int Id { get; private set; }
     public string Name { get; private set; }
@@ -12,6 +13,8 @@ public class Chemical
     public UnitOfMeasurement Unit { get; private set; }
     public decimal? MinimumStockLevel { get; private set; }
     public bool IsActive { get; private set; } = true;
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 
     private readonly List<HazardClassification> _hazardClassifications = new();
     public IReadOnlyList<HazardClassification> HazardClassifications => _hazardClassifications.AsReadOnly();

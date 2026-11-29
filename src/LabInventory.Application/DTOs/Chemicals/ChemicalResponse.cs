@@ -11,5 +11,7 @@ public class ChemicalResponse
     public UnitOfMeasurement Unit { get; set; }
     public decimal? MinimumStockLevel { get; set; }
     public bool IsActive { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
     public List<HazardClassificationDto> HazardClassifications { get; set; } = new();
 }

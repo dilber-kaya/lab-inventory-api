@@ -123,6 +123,8 @@ public class ChemicalService : IChemicalService
             Unit = chemical.Unit,
             MinimumStockLevel = chemical.MinimumStockLevel,
             IsActive = chemical.IsActive,
+            CreatedAt = chemical.CreatedAt,
+            UpdatedAt = chemical.UpdatedAt,
             HazardClassifications = chemical.HazardClassifications
                 .Select(hc => new HazardClassificationDto
                 {

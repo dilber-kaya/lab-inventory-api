@@ -1,10 +1,14 @@
+using LabInventory.Domain.Common;
+
 namespace LabInventory.Domain.Entities;
 
-public class StorageLocation
+public class StorageLocation : IAuditable
 {
     public int Id { get; private set; }
     public string Name { get; private set; }
     public string? Description { get; private set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 
     private StorageLocation() { Name = string.Empty; }
 

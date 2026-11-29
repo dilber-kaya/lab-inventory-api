@@ -27,6 +27,9 @@ namespace LabInventory.Infrastructure.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsActive")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER")
@@ -48,6 +51,9 @@ namespace LabInventory.Infrastructure.Migrations
                     b.Property<int>("Unit")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.ToTable("Chemicals", (string)null);
@@ -61,6 +67,9 @@ namespace LabInventory.Infrastructure.Migrations
 
                     b.Property<int>("ChemicalId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
 
                     b.Property<DateOnly?>("ExpiryDate")
                         .HasColumnType("TEXT");
@@ -77,6 +86,9 @@ namespace LabInventory.Infrastructure.Migrations
 
                     b.Property<int>("SupplierId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
