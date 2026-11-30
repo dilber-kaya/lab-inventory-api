@@ -46,6 +46,7 @@ public class ChemicalConfiguration : IEntityTypeConfiguration<Chemical>
         builder.OwnsMany<HazardClassification>("HazardClassifications", hc =>
         {
             hc.ToTable("ChemicalHazardClassifications");
+            hc.HasKey("ChemicalId", "HazardClass");
 
             hc.WithOwner().HasForeignKey("ChemicalId");
 

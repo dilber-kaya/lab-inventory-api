@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LabInventory.Infrastructure.Migrations
 {
     [DbContext(typeof(LabInventoryDbContext))]
-    [Migration("20261128152700_AddAuditTimestamps")]
-    partial class AddAuditTimestamps
+    [Migration("20261130114932_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -105,22 +105,18 @@ namespace LabInventory.Infrastructure.Migrations
                             b1.Property<int>("ChemicalId")
                                 .HasColumnType("INTEGER");
 
-                            b1.Property<int>("Id")
-                                .ValueGeneratedOnAdd()
+                            b1.Property<int>("HazardClass")
                                 .HasColumnType("INTEGER");
 
                             b1.Property<string>("HStatement")
                                 .HasMaxLength(20)
                                 .HasColumnType("TEXT");
 
-                            b1.Property<int>("HazardClass")
-                                .HasColumnType("INTEGER");
-
                             b1.Property<string>("Severity")
                                 .HasMaxLength(50)
                                 .HasColumnType("TEXT");
 
-                            b1.HasKey("ChemicalId", "Id");
+                            b1.HasKey("ChemicalId", "HazardClass");
 
                             b1.ToTable("ChemicalHazardClassifications", (string)null);
 

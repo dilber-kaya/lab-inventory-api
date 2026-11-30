@@ -22,7 +22,9 @@ namespace LabInventory.Infrastructure.Migrations
                     MolecularFormula = table.Column<string>(type: "TEXT", maxLength: 100, nullable: true),
                     Unit = table.Column<int>(type: "INTEGER", nullable: false),
                     MinimumStockLevel = table.Column<decimal>(type: "TEXT", precision: 18, scale: 4, nullable: true),
-                    IsActive = table.Column<bool>(type: "INTEGER", nullable: false, defaultValue: true)
+                    IsActive = table.Column<bool>(type: "INTEGER", nullable: false, defaultValue: true),
+                    CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -40,7 +42,9 @@ namespace LabInventory.Infrastructure.Migrations
                     StorageLocationId = table.Column<int>(type: "INTEGER", nullable: false),
                     LotNumber = table.Column<string>(type: "TEXT", nullable: false),
                     Quantity = table.Column<decimal>(type: "TEXT", nullable: false),
-                    ExpiryDate = table.Column<DateOnly>(type: "TEXT", nullable: true)
+                    ExpiryDate = table.Column<DateOnly>(type: "TEXT", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -51,15 +55,14 @@ namespace LabInventory.Infrastructure.Migrations
                 name: "ChemicalHazardClassifications",
                 columns: table => new
                 {
-                    ChemicalId = table.Column<int>(type: "INTEGER", nullable: false),
-                    Id = table.Column<int>(type: "INTEGER", nullable: false),
                     HazardClass = table.Column<int>(type: "INTEGER", nullable: false),
+                    ChemicalId = table.Column<int>(type: "INTEGER", nullable: false),
                     Severity = table.Column<string>(type: "TEXT", maxLength: 50, nullable: true),
                     HStatement = table.Column<string>(type: "TEXT", maxLength: 20, nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ChemicalHazardClassifications", x => new { x.ChemicalId, x.Id });
+                    table.PrimaryKey("PK_ChemicalHazardClassifications", x => new { x.ChemicalId, x.HazardClass });
                     table.ForeignKey(
                         name: "FK_ChemicalHazardClassifications_Chemicals_ChemicalId",
                         column: x => x.ChemicalId,
