@@ -204,4 +204,71 @@ public class ChemicalTests
         // Assert
         Assert.Throws<ArgumentException>(act);
     }
+
+    [Fact]
+    public void SetHazardClassifications_WithValidCollection_ReplacesExisting()
+    {
+        var chemical = new Chemical("Test", UnitOfMeasurement.Gram);
+        chemical.AddHazardClassification(new HazardClassification(HazardClass.Flammable, "Danger"));
+
+        var newClassifications = new List<HazardClassification>
+        {
+            new(HazardClass.Corrosive, "Warning"),
+            new(HazardClass.Oxidizing)
+        };
+
+        chemical.SetHazardClassifications(newClassifications);
+
+        Assert.Equal(2, chemical.HazardClassifications.Count);
+        Assert.Contains(chemical.HazardClassifications, hc => hc.HazardClass == HazardClass.Corrosive);
+        Assert.Contains(chemical.HazardClassifications, hc => hc.HazardClass == HazardClass.Oxidizing);
+        Assert.DoesNotContain(chemical.HazardClassifications, hc => hc.HazardClass == HazardClass.Flammable);
+    }
+
+    [Fact]
+    public void SetHazardClassifications_WithNull_ThrowsArgumentNullException()
+    {
+        var chemical = new Chemical("Test", UnitOfMeasurement.Gram);
+
+        Assert.Throws<ArgumentNullException>(() => chemical.SetHazardClassifications(null!));
+    }
+
+    [Fact]
+    public void SetHazardClassifications_WithEmptyCollection_ThrowsArgumentException()
+    {
+        var chemical = new Chemical("Test", UnitOfMeasurement.Gram);
+
+        Assert.Throws<ArgumentException>(() =>
+            chemical.SetHazardClassifications(new List<HazardClassification>()));
+    }
+
+    [Fact]
+    public void SetHazardClassifications_WithDuplicateHazardClass_ThrowsArgumentException()
+    {
+        var chemical = new Chemical("Test", UnitOfMeasurement.Gram);
+
+        var duplicates = new List<HazardClassification>
+        {
+            new(HazardClass.Flammable, "Danger"),
+            new(HazardClass.Flammable, "Warning")
+        };
+
+        Assert.Throws<ArgumentException>(() => chemical.SetHazardClassifications(duplicates));
+    }
+
+    [Fact]
+    public void SetHazardClassifications_WithSingleItem_ReplacesExisting()
+    {
+        var chemical = new Chemical("Test", UnitOfMeasurement.Gram);
+        chemical.AddHazardClassification(new HazardClassification(HazardClass.Flammable));
+        chemical.AddHazardClassification(new HazardClassification(HazardClass.Corrosive));
+
+        chemical.SetHazardClassifications(new List<HazardClassification>
+        {
+            new(HazardClass.Oxidizing, "Warning")
+        });
+
+        Assert.Single(chemical.HazardClassifications);
+        Assert.Equal(HazardClass.Oxidizing, chemical.HazardClassifications[0].HazardClass);
+    }
 }

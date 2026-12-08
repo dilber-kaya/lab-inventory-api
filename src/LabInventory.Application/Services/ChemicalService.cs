@@ -71,6 +71,18 @@ public class ChemicalService : IChemicalService
             request.MolecularFormula,
             request.MinimumStockLevel);
 
+        if (request.HazardClassifications is not null)
+        {
+            if (request.HazardClassifications.Count == 0)
+                throw new ArgumentException("Hazard classifications list cannot be empty. Omit the field to keep existing classifications.");
+
+            var classifications = request.HazardClassifications
+                .Select(dto => new HazardClassification(dto.HazardClass, dto.Severity, dto.HStatement))
+                .ToList();
+
+            chemical.SetHazardClassifications(classifications);
+        }
+
         await _chemicalRepository.UpdateAsync(chemical);
 
         return MapToResponse(chemical);

@@ -355,4 +355,78 @@ public class ChemicalServiceTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => _service.DeleteAsync(1));
         _chemicalRepositoryMock.Verify(r => r.DeleteAsync(It.IsAny<Chemical>()), Times.Never);
     }
+
+    // --- UpdateAsync: HazardClassifications ---
+
+    [Fact]
+    public async Task UpdateAsync_WithNullHazardClassifications_PreservesExisting()
+    {
+        // Arrange: chemical has one classification, request has null HazardClassifications
+        var chemical = new Chemical("Test Chemical", UnitOfMeasurement.Gram);
+        chemical.AddHazardClassification(new HazardClassification(HazardClass.Flammable, "Danger"));
+
+        _chemicalRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(chemical);
+
+        var request = new UpdateChemicalRequest
+        {
+            Name = "Updated Chemical",
+            Unit = UnitOfMeasurement.Gram,
+            HazardClassifications = null  // null = don't change
+        };
+
+        // Act
+        var result = await _service.UpdateAsync(1, request);
+
+        // Assert: classification should still be there
+        Assert.Single(result.HazardClassifications);
+        Assert.Equal(HazardClass.Flammable, result.HazardClassifications[0].HazardClass);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_WithEmptyHazardClassifications_ThrowsArgumentException()
+    {
+        // Arrange
+        var chemical = new Chemical("Test Chemical", UnitOfMeasurement.Gram);
+        _chemicalRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(chemical);
+
+        var request = new UpdateChemicalRequest
+        {
+            Name = "Updated Chemical",
+            Unit = UnitOfMeasurement.Gram,
+            HazardClassifications = new List<HazardClassificationDto>()  // empty = error
+        };
+
+        // Act & Assert
+        await Assert.ThrowsAsync<ArgumentException>(() => _service.UpdateAsync(1, request));
+    }
+
+    [Fact]
+    public async Task UpdateAsync_WithValidHazardClassifications_ReplacesCollection()
+    {
+        // Arrange: chemical has Flammable, request sends Corrosive + Oxidizing
+        var chemical = new Chemical("Test Chemical", UnitOfMeasurement.Gram);
+        chemical.AddHazardClassification(new HazardClassification(HazardClass.Flammable, "Danger"));
+
+        _chemicalRepositoryMock.Setup(r => r.GetByIdAsync(1)).ReturnsAsync(chemical);
+
+        var request = new UpdateChemicalRequest
+        {
+            Name = "Updated Chemical",
+            Unit = UnitOfMeasurement.Gram,
+            HazardClassifications = new List<HazardClassificationDto>
+            {
+                new() { HazardClass = HazardClass.Corrosive, Severity = "Warning" },
+                new() { HazardClass = HazardClass.Oxidizing }
+            }
+        };
+
+        // Act
+        var result = await _service.UpdateAsync(1, request);
+
+        // Assert: should have new classifications, not old ones
+        Assert.Equal(2, result.HazardClassifications.Count);
+        Assert.Contains(result.HazardClassifications, hc => hc.HazardClass == HazardClass.Corrosive);
+        Assert.Contains(result.HazardClassifications, hc => hc.HazardClass == HazardClass.Oxidizing);
+        Assert.DoesNotContain(result.HazardClassifications, hc => hc.HazardClass == HazardClass.Flammable);
+    }
 }

@@ -82,4 +82,26 @@ public class Chemical : IAuditable
         ArgumentNullException.ThrowIfNull(classification);
         _hazardClassifications.Add(classification);
     }
+
+    public void SetHazardClassifications(IReadOnlyList<HazardClassification> classifications)
+    {
+        ArgumentNullException.ThrowIfNull(classifications);
+
+        if (classifications.Count == 0)
+            throw new ArgumentException("Hazard classifications list cannot be empty.", nameof(classifications));
+
+        var duplicateClasses = classifications
+            .GroupBy(c => c.HazardClass)
+            .Where(g => g.Count() > 1)
+            .Select(g => g.Key);
+
+        if (duplicateClasses.Any())
+            throw new ArgumentException("Duplicate hazard class values are not allowed.", nameof(classifications));
+
+        _hazardClassifications.Clear();
+        foreach (var classification in classifications)
+        {
+            _hazardClassifications.Add(classification);
+        }
+    }
 }

@@ -9,4 +9,5 @@ public class UpdateChemicalRequest
     public string? MolecularFormula { get; set; }
     public UnitOfMeasurement Unit { get; set; }
     public decimal? MinimumStockLevel { get; set; }
+    public List<HazardClassificationDto>? HazardClassifications { get; set; }
 }

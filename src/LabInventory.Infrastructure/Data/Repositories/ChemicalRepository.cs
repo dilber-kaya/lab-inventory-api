@@ -36,7 +36,7 @@ public class ChemicalRepository : IChemicalRepository
 
     public async Task UpdateAsync(Chemical chemical)
     {
-        _context.Chemicals.Update(chemical);
+        _context.Entry(chemical).State = EntityState.Modified;
         await _context.SaveChangesAsync();
     }
 

@@ -22,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\LabInventory.Application\LabInventory.Application.csproj" />
     <ProjectReference Include="..\..\src\LabInventory.Domain\LabInventory.Domain.csproj" />
+    <ProjectReference Include="..\..\src\LabInventory.Infrastructure\LabInventory.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
