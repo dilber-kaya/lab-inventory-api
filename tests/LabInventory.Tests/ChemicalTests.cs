@@ -94,6 +94,16 @@ public class ChemicalTests
     }
 
     [Fact]
+    public void AddHazardClassification_WithDuplicateHazardClass_ThrowsArgumentException()
+    {
+        var chemical = new Chemical("Test Chemical", UnitOfMeasurement.Gram);
+        chemical.AddHazardClassification(new HazardClassification(HazardClass.Flammable, "Danger"));
+
+        Assert.Throws<ArgumentException>(() =>
+            chemical.AddHazardClassification(new HazardClassification(HazardClass.Flammable, "Warning")));
+    }
+
+    [Fact]
     public void NewChemical_IsActiveByDefault()
     {
         // Arrange & Act

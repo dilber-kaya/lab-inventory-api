@@ -91,6 +91,23 @@ public class ChemicalServiceTests
     }
 
     [Fact]
+    public async Task CreateAsync_WithDuplicateHazardClassifications_ThrowsArgumentException()
+    {
+        var request = new CreateChemicalRequest
+        {
+            Name = "Test Chemical",
+            Unit = UnitOfMeasurement.Gram,
+            HazardClassifications = new List<HazardClassificationDto>
+            {
+                new() { HazardClass = HazardClass.Flammable, Severity = "Danger" },
+                new() { HazardClass = HazardClass.Flammable, Severity = "Warning" }
+            }
+        };
+
+        await Assert.ThrowsAsync<ArgumentException>(() => _service.CreateAsync(request));
+    }
+
+    [Fact]
     public async Task CreateAsync_NullRequest_ThrowsArgumentNullException()
     {
         // Act & Assert

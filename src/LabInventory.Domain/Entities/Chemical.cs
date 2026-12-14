@@ -80,6 +80,12 @@ public class Chemical : IAuditable
     public void AddHazardClassification(HazardClassification classification)
     {
         ArgumentNullException.ThrowIfNull(classification);
+
+        if (_hazardClassifications.Any(hc => hc.HazardClass == classification.HazardClass))
+            throw new ArgumentException(
+                $"A hazard classification with class '{classification.HazardClass}' already exists.",
+                nameof(classification));
+
         _hazardClassifications.Add(classification);
     }
 
